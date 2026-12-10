@@ -3,123 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0c">
-  <meta name="description" content="Explore a brain in 3D. Watch four concepts spread activation, converge on a new association, and iteratively update working memory. A model by Jared Reser.">
-  <title>Multiassociative Search | AI Thought</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Jared Reser's original diagrams, animated. Explore iterative updating, distributed assemblies, and multiassociative search.">
+  <title>Animated Diagrams | AI Thought</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <link rel="stylesheet" href="./diagrams/gallery.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="https://aithought.com" target="_blank" rel="noopener noreferrer" aria-label="Visit AI Thought">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-7-5-15 2-12 8-7 4-5 14 2 15 0 7 8 8 10 3m0-26c7-5 15 2 12 8 7 4 5 14-2 15 0 7-8 8-10 3V6M8 14l7 4-5 11m22-15-7 4 5 11M15 18l5 6 5-6"/></svg>
-        <span>AI THOUGHT</span>
-      </a>
-      <div class="title-block"><h1>Multiassociative search</h1><p>The iterative updating of working memory</p></div>
-      <button id="about-button" class="quiet-button">How it works</button>
-    </header>
-
-    <main>
-      <div class="workspace">
-        <section class="stage" aria-label="Interactive three dimensional brain">
-          <div id="brain-viewport"></div>
-          <div class="stage-heading">
-            <div class="eyebrow">EXPLORE THE REPRESENTATION</div>
-            <div class="segmented" role="group" aria-label="Level of abstraction">
-              <button id="assemblies-button" class="selected" aria-pressed="true">Assemblies</button>
-              <button id="ensembles-button" aria-pressed="false">Ensembles</button>
-            </div>
-            <p id="view-description">One concept. Many distributed assemblies.</p>
-          </div>
-          <div class="view-tools">
-            <button id="enter-brain" class="icon-button" title="Move inside the brain" aria-label="Move inside the brain"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6M10 7v6"/></svg></button>
-            <button id="reset-view" class="icon-button" title="Reset view (R)" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 1 1 0 6M4 3v6h6"/></svg></button>
-            <button id="fullscreen" class="icon-button" title="Fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
-          </div>
-          <div class="stage-caption"><span class="drag-icon" aria-hidden="true">◎</span><span>Drag to orbit · Scroll or pinch to explore</span></div>
-          <div class="stage-legend"><span><i class="legend-dot active-dot"></i>Active</span><span><i class="legend-dot candidate-dot"></i>Recruiting</span><span><i class="legend-dot inactive-dot"></i>Inactive</span></div>
-          <div id="scene-selection" class="scene-selection" hidden><span id="selection-label"></span><button id="clear-selection" aria-label="Clear selected concept">×</button></div>
-          <div id="fallback-note" class="fallback-note" hidden>3D is unavailable in this browser. The interactive 2D view is running.</div>
-          <div id="loading" class="loading"><span class="loading-orbit"></span><span>Building the cortical workspace</span></div>
-        </section>
-
-        <aside class="inspector" aria-label="Working memory and search">
-          <section class="state-section">
-            <div class="section-line"><h2>Working memory</h2><span id="state-number" class="mono">STATE 001</span></div>
-            <p class="section-description">Four concepts, one shared search.</p>
-            <div id="active-words" class="active-words"></div>
-            <button id="context-button" class="context-button">Choose the four concepts</button>
-          </section>
-
-          <section class="process-section" aria-label="Current processing phase">
-            <div class="phase-heading"><span class="phase-indicator" aria-hidden="true"></span><h2 id="phase-title">Holding the current state</h2></div>
-            <p id="phase-description">The four ensembles remain coactive.</p>
-            <div class="cycle-track" aria-hidden="true"><span id="cycle-progress"></span></div>
-            <div class="phase-labels"><span data-phase="hold" class="current">Hold</span><span data-phase="spread">Spread</span><span data-phase="converge">Converge</span><span data-phase="update">Update</span></div>
-          </section>
-
-          <section class="candidate-section">
-            <div class="section-line"><h2>Associative convergence</h2><span class="mini-label">JOINT SUPPORT</span></div>
-            <div id="candidate-list" class="candidate-list"></div>
-            <details id="contribution-details">
-              <summary>See the four contributions</summary>
-              <div id="contribution-list"></div>
-              <p class="small-note">Illustrative association strength, not probability.</p>
-            </details>
-          </section>
-
-          <section class="display-section">
-            <div class="display-toggles"><label class="toggle-label"><input id="pictures-toggle" type="checkbox" checked><span class="switch"></span>Pictures</label><label class="toggle-label"><input id="rotation-toggle" type="checkbox" checked><span class="switch"></span>Slow orbit</label></div>
-            <label class="range-label" for="opacity">Cortex visibility<input id="opacity" type="range" min="0" max="1" value="0.3" step="0.01" aria-label="Cortex visibility"></label>
-          </section>
-        </aside>
+  <header class="site-header">
+    <a href="https://aithought.com" class="brand" target="_blank" rel="noopener noreferrer">AI THOUGHT<span>Jared Reser, Ph.D.</span></a>
+    <nav aria-label="Project navigation"><span class="current-page">Animated diagrams</span><a href="./brain.html">Saved 3D experiment</a></nav>
+  </header>
+  <main class="gallery">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">THE ITERATIVE UPDATING OF WORKING MEMORY</p><h1 id="page-title">The diagrams, in motion.</h1></div>
+      <p class="intro-description">Follow a thought from one state to the next.<br>Three animated studies from the original illustrations.</p>
+    </section>
+    <div class="diagram-tabs" role="tablist" aria-label="Choose an animated diagram">
+      <button id="tab-memory" class="diagram-tab" role="tab" aria-selected="true" aria-controls="diagram-panel" data-diagram="memory"><span>Iterative updating</span><small>Three persist. One enters.</small></button>
+      <button id="tab-assemblies" class="diagram-tab" role="tab" aria-selected="false" aria-controls="diagram-panel" tabindex="-1" data-diagram="assemblies"><span>Distributed assemblies</span><small>One concept, across the brain.</small></button>
+      <button id="tab-search" class="diagram-tab" role="tab" aria-selected="false" aria-controls="diagram-panel" tabindex="-1" data-diagram="search"><span>Multiassociative search</span><small>Four concepts search together.</small></button>
+    </div>
+    <section id="diagram-panel" class="player" role="tabpanel" aria-labelledby="tab-memory">
+      <div class="figure-bar"><div><h2 id="diagram-title">A continuous thread of thought</h2><p id="diagram-description">Watch successive states retain part of the preceding state.</p></div><div class="figure-tools"><button id="original-toggle" class="secondary-button" aria-pressed="false">Show original</button><label class="zoom-label">Zoom<select id="zoom" aria-label="Diagram zoom"><option value="1">Fit</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></label><button id="fullscreen" class="square-button" aria-label="Open diagram fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div></div>
+      <div class="figure-scroll" id="figure-scroll"><div class="figure-stage" id="figure-stage"></div></div>
+      <div class="original-message" id="original-message" hidden>Original illustration. Select “Show animation” to resume.</div>
+      <div class="explanation" aria-live="off"><span class="phase-tag" id="phase-tag">CURRENT STATE</span><p id="phase-caption">B, C, D, and E are sustained together in the focus of attention.</p><div class="state-readout" id="state-readout" aria-label="Current focus of attention"></div></div>
+      <div class="player-controls">
+        <button id="play" class="primary-button" aria-label="Pause animation"><svg id="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg><span>Pause</span></button>
+        <button id="restart" class="square-button" aria-label="Restart animation" title="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a8 8 0 1 1-1 8M4 3v6h6"/></svg></button>
+        <div class="timeline"><label class="sr-only" for="timeline">Animation timeline</label><input id="timeline" type="range" min="0" max="1000" step="1" value="0" aria-valuetext="Beginning"><div class="timeline-meta"><span>Drag to explore a moment</span><output id="time-label">0:00 / 0:18</output></div></div>
+        <label class="speed-label">Speed<select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
       </div>
-
-      <section class="transport" aria-label="Simulation controls">
-        <div class="play-controls">
-          <button id="play-button" class="primary-button"><svg class="play-symbol" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><span>Pause</span></button>
-          <button id="next-button" class="quiet-button">Next state</button>
-          <button id="restart-button" class="icon-button" title="Restart this thought" aria-label="Restart this thought"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 1 1 0 6M4 3v6h6"/></svg></button>
-        </div>
-        <div class="transition-note" id="transition-note">Three concepts persist. One new concept enters.</div>
-        <div class="speed-control"><label for="speed">Tempo</label><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
-      </section>
-
-      <section class="history-section" aria-label="History of working memory states">
-        <div class="history-heading"><h2>A continuous thread</h2><span>Each state inherits part of the last.</span><button id="export-button" class="text-button">Export states</button></div>
-        <div id="state-history" class="state-history"></div>
-      </section>
-    </main>
-
-    <footer class="footer"><span>Concept &amp; theory by <a href="https://aithought.com" target="_blank" rel="noopener noreferrer">Jared Reser, Ph.D.</a></span><span>A schematic model of a proposed mechanism.</span><a href="https://github.com/jaredreser/Multiassociative-Search" target="_blank" rel="noopener noreferrer">Source on GitHub</a></footer>
-  </div>
-
-  <dialog id="context-dialog" class="modal">
-    <form id="context-form">
-      <div class="modal-heading"><div><div class="eyebrow">START A THOUGHT</div><h2>Choose a shared context</h2></div><button type="button" class="close-dialog icon-button" aria-label="Close">×</button></div>
-      <p>Every active concept contributes to the search. Try a starting point, or build your own state.</p>
-      <div id="preset-list" class="preset-list"></div>
-      <h3>Your four concepts</h3>
-      <div id="custom-words" class="custom-words"></div>
-      <label class="policy-label" for="replacement">Which concept leaves?<select id="replacement"><option value="adaptive">Least sustained by the new context</option><option value="oldest">Oldest in working memory</option></select></label>
-      <p id="context-error" class="form-error" role="alert"></p>
-      <button type="submit" class="primary-button">Begin this thought</button>
-    </form>
-  </dialog>
-
-  <dialog id="about-dialog" class="modal about-modal">
-    <div class="modal-heading"><div><div class="eyebrow">THE IDEA</div><h2>A thought becomes the next.</h2></div><button class="close-dialog icon-button" aria-label="Close">×</button></div>
-    <p>This visualization explores Jared Reser's <strong>Iterative Updating</strong> model and <strong>multiassociative search</strong>.</p>
-    <h3>Assemblies make an ensemble</h3><p>A small local cluster represents an assembly. Multiple assemblies distributed across the brain make up an ensemble corresponding to a word or concept. Select a word to reveal its distributed representation. Switch to <strong>Ensembles</strong> to view the same state at the level of whole concepts.</p>
-    <h3>Four concepts search together</h3><p>The four active concepts spread activation through their associations. Their combined support converges on a candidate. In this demonstration, that candidate enters the next state while three current concepts persist.</p>
-    <h3>Follow the continuity</h3><p>Pause or advance one state at a time. The history shows what was retained and what entered. The adaptive replacement setting drops the concept least sustained by the new context; the oldest-item setting makes a simple rolling sequence.</p>
-    <h3>About this implementation</h3><p>The next concept is computed from an explicit, curated associative network. The four contributions are inspectable. Brain geometry, locations, and timing are schematic; this is a conceptual simulation, not a brain recording or a trained neural model.</p>
-    <p class="source-note">Visual guidance: <a href="https://aithought.com" target="_blank" rel="noopener noreferrer">AIThought.com, especially figures 24–27</a>.</p>
-    <div class="keyboard-guide"><span><kbd>Space</kbd> Play / pause</span><span><kbd>N</kbd> Next state</span><span><kbd>R</kbd> Reset view</span></div>
-  </dialog>
-  <div id="announcer" class="sr-only" aria-live="polite"></div>
-  <script type="module" src="./main.js"></script>
+      <div id="phase-navigation" class="phase-navigation" aria-label="Jump to a phase"></div>
+      <div class="figure-source"><a id="source-link" href="https://aithought.com/wp-content/uploads/2023/04/image-1.png" target="_blank" rel="noopener noreferrer">Original illustration · Figure 14</a><span>Animation illustrates the proposed mechanism; timing is schematic.</span></div>
+    </section>
+    <section class="reading-note" aria-labelledby="reading-title"><h2 id="reading-title">Read the movement</h2><p id="reading-copy">White circles mark items in the focus of attention. Black circles mark displaced items or an incoming candidate. Follow the retained items as attention advances down the original sequence.</p></section>
+  </main>
+  <footer class="site-footer"><span>Diagrams &amp; theory by <a href="https://aithought.com" target="_blank" rel="noopener noreferrer">Jared Reser</a></span><div><a href="./brain.html">Return to the saved 3D experiment</a><a href="https://github.com/jaredreser/Multiassociative-Search" target="_blank" rel="noopener noreferrer">GitHub</a></div></footer>
+  <div class="sr-only" id="announcer" aria-live="polite"></div>
+  <script type="module" src="./diagrams/gallery.js"></script>
 </body>
 </html>

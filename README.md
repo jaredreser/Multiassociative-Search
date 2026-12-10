@@ -1,4 +1,31 @@
-# Multiassociative Search
+# Multiassociative Search: animated diagrams
+
+The home page now presents three animated studies built directly on **Jared Reser’s original AIThought.com illustrations**. The source images are included unchanged; SVG overlays reveal the temporal sequence, shared activation, and recruitment.
+
+## Animated studies
+
+| Study | Original | Animation |
+| --- | --- | --- |
+| Iterative updating | Figure 14 | BCDE → CDEF → CEFG. Three concepts persist at each update; B leaves first, then D. |
+| Distributed assemblies | Figure 25 | Coactive B/C/D/E assembly families in t1, then retained C/D/E and recruited F in t2. |
+| Multiassociative search | Figure 27 | Simultaneous activation from B–E into the cortical field, convergence on f assemblies, and recruitment of ensemble F. |
+
+The player includes play/pause, restart, timeline scrubbing, phase navigation, playback speed, zoom, fullscreen where supported, and an **original illustration** comparison toggle. Reduced-motion preferences start playback paused. The animations run in ordinary SVG and do not require WebGL or a remote model.
+
+These are explanatory animations of the proposed mechanism. Their timing is schematic. In Figure 25, the two panels show different states; assemblies are highlighted in place and do not move between brains. In Figure 27, F is shown as the next update, separate from the current B/C/D/E focus of attention.
+
+### Preserved work
+
+The earlier 3D experience is retained at **`brain.html`**, reachable from both the header and footer. Its source, model, tests, and assets remain in this repository. The pre-animation revision is also preserved in Git history at `f129081b3591f8df01e66f5c19f49838bfe40767`.
+
+### Gallery files
+
+- `dist/index.html`: gallery and player interface.
+- `dist/diagrams/gallery.js` and `gallery.css`: playback, timeline, captions, layout, and comparison controls.
+- `dist/diagrams/memory.js`, `assemblies.js`, and `search.js`: animation overlays for the three original figures.
+- `dist/diagrams/assets/`: unchanged original figures, credited to Jared Reser and linked to their AIThought.com source in the player.
+
+## Saved 3D experiment
 
 An interactive Three.js visualization of **Iterative Updating** and **multiassociative search**, based on the theoretical work of **Jared Reser, Ph.D.**
 
