@@ -6,7 +6,7 @@ Explore a monochrome brain while four colored concepts remain active in working 
 
 ## Experience
 
-- Rotate, pan, and zoom a procedural 3D brain with two hemispheres, cortical folds, a cerebellum, and a brainstem.
+- Rotate, pan, and zoom a 3D brain with a lateral silhouette, distinct frontal and temporal contours, two hemispheres, branching cortical folds, a cerebellum, and a brainstem.
 - Switch between **Assemblies**, where each concept has six distributed local clusters across both hemispheres, and **Ensembles**, where those same representations are grouped into whole concepts.
 - Select a word or neural cluster to inspect its distributed membership.
 - Observe the hold, spread, converge, and update phases.
@@ -45,7 +45,7 @@ The 3D positions, timing, and neuron counts are schematic. They are not measured
 
 [AIThought.com: How to Build a Thinking AI](https://aithought.com/)
 
-The interface draws especially on figures 24–27: levels of abstraction, distributed assemblies within ensembles, the associative network, and joint convergence onto a new item. The procedural brain is original geometry; source figures are linked rather than bundled.
+The interface draws especially on figures 24–27: levels of abstraction, distributed assemblies within ensembles, the associative network, and joint convergence onto a new item. The brain silhouette follows the lateral proportions of figure 25, with an open cortical interior, a separate cerebellum and stem, and sparse branching sulci. The interactive diagram also uses the figure's repeated lettered circles to represent distributed assemblies. The procedural 3D geometry and SVG paths are original; source figures are linked rather than bundled.
 
 ## Run locally
 
@@ -74,13 +74,14 @@ Node.js 20 or newer is recommended. `npm install` is only needed to refresh the 
 | `dist/main.js` | Playback, controls, state history, and fallback |
 | `dist/model.js` | Inspectable multiassociative search engine |
 | `dist/brain.js` | Three.js anatomy, assemblies, ensembles, and activation |
+| `dist/brain-diagram.js` | Anatomical lateral outline and assembly positions for the 2D view |
 | `dist/vendor/` | Pinned Three.js 0.180.0 and its MIT license |
 | `tests/model.test.js` | Scientific and state-transition invariants |
 | `.openai/hosting.json` | Static Sites deployment configuration |
 
 ## Verification
 
-Seven automated tests cover valid vocabulary and presets, the article-inspired seed associations, each cue's influence, exact score accounting, 100 successive updates with three-concept overlap, reproducibility, recency discounting, and input validation. Browser checks cover playback controls, single-state updates, abstraction switching, presets, duplicate rejection, and displayed contribution values. The cloud test browser has WebGL disabled, so the 3D renderer has source and syntax checks but has not received a live visual check there. The 2D fallback has been visually inspected.
+Seven automated tests cover valid vocabulary and presets, the article-inspired seed associations, each cue's influence, exact score accounting, 100 successive updates with three-concept overlap, reproducibility, recency discounting, and input validation. Browser checks cover playback controls, single-state updates, abstraction switching, presets, duplicate rejection, and displayed contribution values. The revised 3D anatomy has source, syntax, and geometry checks, including finite vertex coordinates and containment of all 4,860 assembly points. Its lateral proportions were inspected in a CPU projection. The cloud test browser has WebGL disabled, so live WebGL appearance has not been verified there. The updated 2D fallback has been visually inspected, including concept selection and abstraction switching.
 
 ## License
 

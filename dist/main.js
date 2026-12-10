@@ -1,5 +1,6 @@
 import { AssociativeModel, CONCEPTS, PRESETS } from './model.js';
 import { BrainView } from './brain.js';
+import { diagramAnatomy, ASSEMBLY_POSITIONS, ENSEMBLE_POSITIONS, LABEL_POSITIONS, CONVERGENCE_POSITION } from './brain-diagram.js';
 
 const $ = (selector) => document.querySelector(selector);
 const concepts = new Map(CONCEPTS.map((concept) => [concept.id, concept]));
@@ -74,26 +75,28 @@ function drawFallback(progress = 0) {
   if (!fallback) return;
   const active = snapshot.active;
   const winner = snapshot.winner || snapshot.candidates[0]?.id;
-  const anchors = [[200,320],[360,245],[530,300],[600,430]];
-  const target = [420,400];
-  const path = 'M175 425C99 389 112 299 149 269C128 228 156 173 208 172C220 122 278 98 326 119C365 78 426 89 462 112C524 87 585 120 600 151C667 149 714 191 703 246C754 292 749 359 711 397C739 437 700 491 648 493C624 543 559 541 526 516C486 558 421 546 397 512C354 558 287 522 274 490C226 506 180 481 175 425Z';
+  const target = CONVERGENCE_POSITION;
   let nodes = '';
   let paths = '';
+  let labels = '';
   active.forEach((id, index) => {
     const c = word(id);
-    const [x,y] = anchors[index];
-    const opacity = selected && selected !== id ? 0.22 : 1;
-    const positions = mode === 'assemblies' ? [[x,y],[x+58,y+42],[x-20,y+70],[x+95,y-38],[x-42,y-48]] : [[x,y]];
+    const sharesInitial = active.some(other=>other!==id && word(other).label[0]===c.label[0]);
+    const symbol = c.label.slice(0, sharesInitial ? 2 : 1).toLowerCase();
+    const opacity = selected && selected !== id ? 0.16 : 1;
+    const positions = mode === 'assemblies' ? ASSEMBLY_POSITIONS[index] : [ENSEMBLE_POSITIONS[index]];
     positions.forEach(([px,py], i) => {
-      const r = mode === 'assemblies' ? 6 : 18;
-      nodes += `<circle cx="${px}" cy="${py}" r="${r}" fill="#f4f4f5" opacity="${opacity}"/>`;
-      if (i === 0 || mode === 'ensembles') paths += `<path class="fallback-signal" d="M${px} ${py} Q${(px+target[0])/2} ${py-75} ${target[0]} ${target[1]}" fill="none" stroke="#ddd" stroke-opacity="${phase==='hold'?'.15':'.55'}" stroke-width="1" stroke-dasharray="3 6" stroke-dashoffset="${-progress*50}"/>`;
+      const r = mode === 'assemblies' ? 10.5 : 22;
+      nodes += `<g data-concept="${id}" style="cursor:pointer" opacity="${opacity}"><title>${escapeHtml(c.label)} ${mode==='assemblies'?'assembly':'ensemble'}</title><circle cx="${px}" cy="${py}" r="${r+3}" fill="#090909" opacity=".45"/><circle cx="${px}" cy="${py}" r="${r}" fill="#e7e7e7" stroke="${selected===id?'#fff':'#999'}" stroke-width="${selected===id?2.4:1}"/><text x="${px}" y="${py+0.5}" fill="#161616" text-anchor="middle" dominant-baseline="central" font-size="${mode==='assemblies'?(sharesInitial?10:14):(sharesInitial?17:24)}">${escapeHtml(symbol)}</text></g>`;
+      paths += `<path class="fallback-signal" d="M${px} ${py} Q${(px+target[0])/2+(i%2?20:-20)} ${(py+target[1])/2-28} ${target[0]} ${target[1]}" fill="none" stroke="#e0e0e0" stroke-opacity="${phase==='hold'?'.09':'.42'}" stroke-width="1" stroke-dasharray="3 6" stroke-dashoffset="${-progress*50}"/>`;
     });
-    nodes += `<g role="button" tabindex="0" aria-label="Select ${escapeHtml(c.label)}" data-concept="${id}" style="cursor:pointer"><rect x="${x-46}" y="${y+24}" width="110" height="30" rx="6" fill="#141519" stroke="#52535c"/><text x="${x+9}" y="${y+45}" fill="${c.color}" text-anchor="middle" font-size="16">${pictures?escapeHtml(c.emoji)+' ':''}${escapeHtml(c.label)}</text></g>`;
+    const [x,y] = mode === 'assemblies' ? LABEL_POSITIONS[index] : [positions[0][0],positions[0][1]+40];
+    const width = Math.max(76, c.label.length*8.5+(pictures?42:24));
+    labels += `<g class="diagram-word" role="button" tabindex="0" aria-label="Select ${escapeHtml(c.label)}" aria-pressed="${selected===id}" data-concept="${id}" style="cursor:pointer" opacity="${opacity}"><rect x="${x-width/2}" y="${y-15}" width="${width}" height="30" rx="5" fill="#111" fill-opacity=".94" stroke="${selected===id?'#eee':'#5f5f5f'}"/><text x="${x}" y="${y+6}" fill="${c.color}" text-anchor="middle" font-size="17">${pictures?escapeHtml(c.emoji)+' ':''}${escapeHtml(c.label)}</text></g>`;
   });
   const c=word(winner);
-  $('#brain-viewport').innerHTML = `<svg class="fallback-svg" viewBox="60 0 720 640" aria-label="Schematic brain with four active concept ensembles"><defs><radialGradient id="brain-fill"><stop offset="0" stop-color="#34353c"/><stop offset="1" stop-color="#17181c"/></radialGradient></defs><g class="fallback-cortex"><path d="${path}" fill="url(#brain-fill)" stroke="#777a84" stroke-width="2"/><path d="M326 119Q295 175 336 222T310 320M462 112Q424 181 459 228T450 316M208 172Q261 220 213 267T228 369M600 151Q561 211 611 259T589 352M175 425Q233 389 274 437T397 475M711 397Q654 364 622 420T526 480" fill="none" stroke="#555862" stroke-width="2"/></g>${paths}${nodes}<circle class="fallback-winner" cx="420" cy="400" r="${phase==='converge'||phase==='update'?17:10}" fill="#ededf1" opacity="${phase==='hold'?0.22:0.8}"/><text x="420" y="439" text-anchor="middle" fill="${c.color}" font-size="21">${escapeHtml(c.label)}</text></svg>`;
-  const cortex=$('.fallback-cortex');if(cortex)cortex.style.opacity=String(0.2+0.8*Number($('#opacity').value));
+  $('#brain-viewport').innerHTML = `<svg class="fallback-svg" viewBox="40 0 800 740" aria-label="Lateral brain diagram with a cerebral hemisphere, temporal lobe, cerebellum, brainstem, and four distributed concept ensembles">${diagramAnatomy()}<g clip-path="url(#cortex-clip)">${paths}${nodes}</g>${labels}<circle class="fallback-winner" cx="${target[0]}" cy="${target[1]}" r="${phase==='converge'||phase==='update'?17:10}" fill="#ededed" opacity="${phase==='hold'?0.22:0.8}"/><text x="${target[0]}" y="${target[1]+31}" text-anchor="middle" fill="${c.color}" font-size="21">${escapeHtml(c.label)}</text></svg>`;
+  const cortex=$('.fallback-cortex');if(cortex)cortex.style.opacity=String(0.48+0.52*Number($('#opacity').value));
   document.querySelectorAll('[data-concept]').forEach((node) => {node.addEventListener('click',()=>selectConcept(node.dataset.concept));node.addEventListener('keydown',(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectConcept(node.dataset.concept);}});});
 }
 
@@ -177,7 +180,7 @@ $('#speed').addEventListener('change',(event)=>{speed=Number(event.target.value)
 $('#pictures-toggle').addEventListener('change',(event)=>{pictures=event.target.checked;document.body.classList.toggle('no-pictures',!pictures);brain?.setPictures(pictures);if(fallback)drawFallback();});
 $('#rotation-toggle').checked=!reducedMotion;
 $('#rotation-toggle').addEventListener('change',(event)=>brain?.setAutoRotate(event.target.checked));
-$('#opacity').addEventListener('input',(event)=>{brain?.setOpacity(Number(event.target.value));const cortex=$('.fallback-cortex');if(cortex)cortex.style.opacity=String(0.2+0.8*Number(event.target.value));});
+$('#opacity').addEventListener('input',(event)=>{brain?.setOpacity(Number(event.target.value));const cortex=$('.fallback-cortex');if(cortex)cortex.style.opacity=String(0.48+0.52*Number(event.target.value));});
 $('#reset-view').addEventListener('click',()=>brain?.resetView());
 $('#enter-brain').addEventListener('click',()=>{brain?.enterBrain();$('#rotation-toggle').checked=false;});
 $('#clear-selection').addEventListener('click',()=>{if(selected)selectConcept(selected);});
@@ -210,7 +213,7 @@ function frame(time){
   try{brain?.animate(time/1000,next,(p-start)/(end-start));}catch(error){showFallback(error);}
   if(fallback&&time-fallbackFrame>100){
     fallbackFrame=time;
-    document.querySelectorAll('.fallback-signal').forEach((path)=>{path.setAttribute('stroke-opacity',phase==='hold'?'.15':'.55');path.setAttribute('stroke-dashoffset',String(-(p-start)/(end-start)*50));});
+    document.querySelectorAll('.fallback-signal').forEach((path)=>{path.setAttribute('stroke-opacity',phase==='hold'?'.09':'.42');path.setAttribute('stroke-dashoffset',String(-(p-start)/(end-start)*50));});
     const winner=$('.fallback-winner');if(winner){winner.setAttribute('r',phase==='converge'||phase==='update'?'17':'10');winner.setAttribute('opacity',phase==='hold'?'.22':'.8');}
   }
   requestAnimationFrame(frame);
