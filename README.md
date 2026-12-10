@@ -1,0 +1,87 @@
+# Multiassociative Search
+
+An interactive Three.js visualization of **Iterative Updating** and **multiassociative search**, based on the theoretical work of **Jared Reser, Ph.D.**
+
+Explore a monochrome brain while four colored concepts remain active in working memory. Their combined associations recruit a new concept, three current concepts persist, and the next state begins.
+
+## Experience
+
+- Rotate, pan, and zoom a procedural 3D brain with two hemispheres, cortical folds, a cerebellum, and a brainstem.
+- Switch between **Assemblies**, where each concept has six distributed local clusters across both hemispheres, and **Ensembles**, where those same representations are grouped into whole concepts.
+- Select a word or neural cluster to inspect its distributed membership.
+- Observe the hold, spread, converge, and update phases.
+- Pause, advance one state, change the tempo, restart, and inspect the state history.
+- Choose among seven starting contexts, or choose four different concepts from a 90-concept vocabulary.
+- Inspect the four numerical contributions to the leading candidate.
+- Choose adaptive replacement or oldest-item replacement.
+- Toggle colored pictograms, automatic orbit, and cortical visibility.
+- Export the recent state history and next-candidate scores as JSON.
+
+Brain geometry, nodes, pathways, and pulses are grayscale. Words and pictograms carry color. The layout adapts to smaller screens. A labeled interactive 2D fallback keeps the model usable if WebGL is unavailable.
+
+## Starting examples
+
+| Current state | First recruited concept |
+| --- | --- |
+| Course, Current, Wet, Bank | River |
+| Red, Truck, Siren, Fire | Firefighters |
+| Planet, Flower, Goddess, Beauty | Venus |
+| Rhythm, Melody, Piano, Sound | Music |
+| Seed, Soil, Sun, Water | Garden |
+| Flour, Oven, Heat, Kitchen | Bread |
+| Word, Picture, Brain, Learning | Memory |
+
+## What the model computes
+
+The demonstration uses a curated semantic graph. Pairwise association strength combines shared semantic features with explicit associative weights. Each inactive candidate receives a contribution from each of the four current concepts. A joint-support factor rewards convergent support; recency discounts reduce immediate returns to recently active concepts. The four displayed contributions sum to the candidate's final score.
+
+The highest-scoring inactive concept becomes the next addition. Exactly one current concept leaves, so consecutive states share three of four concepts. Adaptive replacement considers support from the new context and age; oldest-item replacement uses a simple rolling sequence.
+
+There is **no stored sequence of next words**, no remote model call, and no API key. The same initial state and settings produce a reproducible trajectory. A finite deterministic network can eventually repeat; this version does not implement ongoing learning.
+
+The 3D positions, timing, and neuron counts are schematic. They are not measured anatomical word locations, a brain recording, or an empirically validated neural implementation. The four-concept capacity and single-concept update are the chosen settings for this illustration rather than a claim that all working-memory updating follows that pattern.
+
+## Theory and visual guidance
+
+[AIThought.com: How to Build a Thinking AI](https://aithought.com/)
+
+The interface draws especially on figures 24–27: levels of abstraction, distributed assemblies within ensembles, the associative network, and joint convergence onto a new item. The procedural brain is original geometry; source figures are linked rather than bundled.
+
+## Run locally
+
+The application is buildless. Three.js and OrbitControls are vendored, so the deployed site does not depend on an external CDN.
+
+```sh
+python3 -m http.server 8000 --directory dist
+```
+
+Open `http://localhost:8000` in a browser with WebGL 2 support. Serve the files over HTTP because the application uses JavaScript modules.
+
+For the model tests:
+
+```sh
+npm test
+```
+
+Node.js 20 or newer is recommended. `npm install` is only needed to refresh the pinned Three.js dependency, not to serve the committed application.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `dist/index.html` | Application structure and dialogs |
+| `dist/styles.css` | Responsive monochrome interface |
+| `dist/main.js` | Playback, controls, state history, and fallback |
+| `dist/model.js` | Inspectable multiassociative search engine |
+| `dist/brain.js` | Three.js anatomy, assemblies, ensembles, and activation |
+| `dist/vendor/` | Pinned Three.js 0.180.0 and its MIT license |
+| `tests/model.test.js` | Scientific and state-transition invariants |
+| `.openai/hosting.json` | Static Sites deployment configuration |
+
+## Verification
+
+Seven automated tests cover valid vocabulary and presets, the article-inspired seed associations, each cue's influence, exact score accounting, 100 successive updates with three-concept overlap, reproducibility, recency discounting, and input validation. Browser checks cover playback controls, single-state updates, abstraction switching, presets, duplicate rejection, and displayed contribution values. The cloud test browser has WebGL disabled, so the 3D renderer has source and syntax checks but has not received a live visual check there. The 2D fallback has been visually inspected.
+
+## License
+
+MIT, retaining the repository's original copyright notice. Three.js is distributed under its own MIT notice in `dist/vendor/THREE-LICENSE.txt`.

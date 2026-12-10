@@ -1,0 +1,9 @@
+{
+  "name": "multiassociative-search",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An explorable Three.js visualization of iterative updating and multiassociative search.",
+  "scripts": {"test": "node --test tests/model.test.js"},
+  "dependencies": {"three": "0.180.0"}
+}
